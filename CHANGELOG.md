@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.7] - 2026-12-10
+
+Adds one chart option; everything else is dependency and CI maintenance.
+
+### Added
+
+- **Helm**: `envoy.backend.tlsMaxVersion` renders `tls_maximum_protocol_version` on the backend cluster's TLS context. Envoy caps an upstream connection at TLS 1.2 unless this is set, so a backend that accepts exactly one version and chose TLS 1.3 refuses the handshake with `TLSV1_ALERT_PROTOCOL_VERSION`. Empty by default, leaving the rendered configuration unchanged, and only the `spiffe.enabled` path has a transport socket to parameterise (#158).
+
+### Changed
+
+- **Envoy**: Pin the chart's default Envoy image to `distroless-v1.40.2` rather than a floating `distroless-vX.Y-latest` tag, so the deployed image is the one that was scanned (#142).
+- **CI**: Scan the chart's default Envoy image alongside the project's own, and pin Trivy to v0.76.2 (#141).
+- **Deps**: Update `google.golang.org/grpc` to v1.85.0 (#157), `github.com/spiffe/go-spiffe/v2` to v2.10.0 (#156), `github.com/envoyproxy/go-control-plane/envoy` to v1.40.0 (#133), and the `google.golang.org/genproto/googleapis/rpc` digest (#128, #143, #149).
+- **Deps**: The E2E test module moves to `github.com/agntcy/dir/api` v1.9.2 (#131, #137, #144, #151), and `github.com/onsi/ginkgo/v2` to v2.35.0 (#155).
+
+### Fixed
+
+- **Helm**: Set the chart's `appVersion` to the image it ships, so a chart installed without an explicit tag deploys the matching release (#140).
+
+### Security
+
+- **Deps**: Update `golang.org/x/crypto` to v0.59.0 (#134) and `golang.org/x/net` to v0.63.0 (#138).
+
 ## [v1.1.6] - 2026-11-18
 
 Security maintenance release. No functional changes; upgrading is recommended for the toolchain and dependency fixes below.
