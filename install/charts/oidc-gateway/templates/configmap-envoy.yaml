@@ -352,6 +352,10 @@ data:
             typed_config:
               "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
               common_tls_context:
+                {{- with .Values.envoy.backend.tlsMaxVersion }}
+                tls_params:
+                  tls_maximum_protocol_version: {{ . }}
+                {{- end }}
                 # Present our SPIFFE identity to the backend
                 tls_certificate_sds_secret_configs:
                 - name: {{ printf "spiffe://%s/ns/%s/sa/%s" (default "example.org" .Values.envoy.spiffe.trustDomain) .Release.Namespace (include "oidc-gateway.envoyServiceAccountName" .) | quote }}

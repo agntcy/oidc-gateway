@@ -56,6 +56,13 @@ envoy:
     # Dedicated route timeout for long-lived server-streaming RPCs.
     # Use 0s to disable the timeout for streaming endpoints only.
     listenRouteTimeout: 0s
+    # Highest TLS version Envoy offers the backend, when spiffe.enabled is
+    # true. Envoy caps an upstream connection at TLS 1.2 unless this is set,
+    # so a backend that accepts exactly one version and chose TLS 1.3 refuses
+    # the handshake with TLSV1_ALERT_PROTOCOL_VERSION. Empty leaves Envoy's
+    # own default, which a later release raises to TLSv1_3.
+    # One of: TLS_AUTO, TLSv1_0, TLSv1_1, TLSv1_2, TLSv1_3.
+    tlsMaxVersion: ""
 
   # OIDC/JWT configuration for jwt_authn filter
   oidc:
