@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/agntcy/dir/api v1.9.2
-	github.com/onsi/ginkgo/v2 v2.33.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	google.golang.org/grpc v1.85.0
 )
