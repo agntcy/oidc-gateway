@@ -1,6 +1,6 @@
 module github.com/agntcy/oidc-gateway/tests
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/agntcy/dir/api v1.9.2

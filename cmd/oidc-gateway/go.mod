@@ -1,6 +1,6 @@
 module github.com/agntcy/oidc-gateway/cmd/oidc-gateway
 
-go 1.27.4
+go 1.27.5
 
 // Replace local modules
 replace github.com/agntcy/oidc-gateway/authzserver => ../../authzserver
