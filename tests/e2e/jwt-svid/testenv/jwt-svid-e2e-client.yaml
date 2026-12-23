@@ -40,10 +40,25 @@ spec:
         app: jwt-svid-e2e-client
     spec:
       serviceAccountName: jwt-svid-e2e-client
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: client
           image: ghcr.io/spiffe/spire-agent:1.12.4
           command: ["/opt/spire/bin/spire-agent"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop:
+                - ALL
           args:
             - api
             - watch
