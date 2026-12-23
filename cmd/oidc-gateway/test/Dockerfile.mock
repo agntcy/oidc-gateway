@@ -6,6 +6,8 @@ COPY test/mock-directory.go .
 
 RUN go build -o /bin/mock-backend mock-directory.go
 
+USER 65532:65532
+
 EXPOSE 8888
 
 ENTRYPOINT ["/bin/mock-backend"]
