@@ -9,8 +9,8 @@ replace github.com/agntcy/oidc-gateway/identity => ../../identity
 
 require (
 	github.com/agntcy/oidc-gateway/authzserver v1.1.7
-	github.com/envoyproxy/go-control-plane/envoy v1.40.0
-	google.golang.org/grpc v1.85.0
+	github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261014170222-9c4befd3c419
+	google.golang.org/grpc v1.86.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
